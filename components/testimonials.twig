@@ -1,0 +1,367 @@
+{# =============================================
+   GOURMET THEME - TESTIMONIALS COMPONENT
+   Customer reviews and ratings
+   ============================================= #}
+
+<section class="testimonials-section" id="testimonials">
+  <div class="container">
+    
+    <div class="section-header reveal">
+      <span class="section-label">{{ trans('testimonials.label') }}</span>
+      <h2 class="section-title">{{ trans('testimonials.title') }}</h2>
+      <p class="section-subtitle">{{ trans('testimonials.subtitle') }}</p>
+    </div>
+    
+    {# Rating Summary #}
+    <div class="rating-summary reveal">
+      <div class="rating-big">
+        <span class="rating-score">{{ store.rating | default('4.8') }}</span>
+        <div class="rating-stars">
+          {% for i in 1..5 %}
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="{% if i <= (store.rating | default(4.8) | round) %}#F7C948{% else %}#E5E7EB{% endif %}">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          {% endfor %}
+        </div>
+        <span class="rating-count">{{ store.reviews_count | default('1,234') }} {{ trans('testimonials.reviews') }}</span>
+      </div>
+      
+      {# Rating Bars #}
+      <div class="rating-bars">
+        {% set ratings = [
+          { stars: 5, percent: 70 },
+          { stars: 4, percent: 20 },
+          { stars: 3, percent: 6 },
+          { stars: 2, percent: 3 },
+          { stars: 1, percent: 1 }
+        ] %}
+        {% for r in ratings %}
+          <div class="rating-bar">
+            <span class="bar-label">{{ r.stars }} {{ trans('testimonials.star') }}</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: {{ r.percent }}%"></div>
+            </div>
+            <span class="bar-percent">{{ r.percent }}%</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    
+    {# Testimonials Grid #}
+    <div class="testimonials-grid reveal-stagger">
+      {% set testimonials = [
+        {
+          name: 'Ahmed Mohammed',
+          avatar: '',
+          rating: 5,
+          date: '2 days ago',
+          text: trans('testimonials.review_1'),
+          verified: true,
+          images: []
+        },
+        {
+          name: 'Sarah Abdullah',
+          avatar: '',
+          rating: 5,
+          date: '1 week ago',
+          text: trans('testimonials.review_2'),
+          verified: true,
+          images: []
+        },
+        {
+          name: 'Khalid Al-Rashid',
+          avatar: '',
+          rating: 4,
+          date: '2 weeks ago',
+          text: trans('testimonials.review_3'),
+          verified: true,
+          images: []
+        }
+      ] %}
+      
+      {% for review in testimonials %}
+        <div class="testimonial-card reveal-child">
+          <div class="testimonial-header">
+            <div class="testimonial-author">
+              {% if review.avatar %}
+                <img src="{{ review.avatar }}" alt="{{ review.name }}" class="author-avatar">
+              {% else %}
+                <div class="author-avatar-placeholder">{{ review.name | first }}</div>
+              {% endif %}
+              <div class="author-info">
+                <strong>{{ review.name }}</strong>
+                <span>{{ review.date }}</span>
+              </div>
+            </div>
+            {% if review.verified %}
+              <span class="verified-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="10"/>
+                </svg>
+                {{ trans('testimonials.verified') }}
+              </span>
+            {% endif %}
+          </div>
+          
+          <div class="testimonial-rating">
+            {% for i in 1..5 %}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="{% if i <= review.rating %}#F7C948{% else %}#E5E7EB{% endif %}">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            {% endfor %}
+          </div>
+          
+          <p class="testimonial-text">{{ review.text }}</p>
+          
+          {% if review.images | length > 0 %}
+            <div class="testimonial-images">
+              {% for img in review.images %}
+                <img src="{{ img }}" alt="Review photo" loading="lazy">
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    
+    {# CTA #}
+    <div class="testimonials-cta reveal">
+      <p>{{ trans('testimonials.cta_text') }}</p>
+      <a href="/reviews" class="btn btn-primary">
+        {{ trans('testimonials.cta_button') }}
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+    
+  </div>
+</section>
+
+<style>
+.testimonials-section {
+  padding: var(--space-20) 0;
+  background: var(--gourmet-background);
+}
+
+/* Rating Summary */
+.rating-summary {
+  display: grid;
+  gap: var(--space-8);
+  margin-bottom: var(--space-12);
+  padding: var(--space-8);
+  background: var(--gourmet-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 768px) {
+  .rating-summary {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+}
+
+.rating-big {
+  text-align: center;
+}
+
+.rating-score {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--gourmet-secondary);
+  line-height: 1;
+  display: block;
+}
+
+.rating-stars {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-1);
+  margin: var(--space-3) 0;
+}
+
+.rating-count {
+  font-size: 0.9375rem;
+  color: var(--gourmet-text-muted);
+}
+
+/* Rating Bars */
+.rating-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.rating-bar {
+  display: grid;
+  grid-template-columns: 60px 1fr 50px;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.bar-label {
+  font-size: 0.875rem;
+  color: var(--gourmet-text-muted);
+}
+
+.bar-track {
+  height: 8px;
+  background: var(--gourmet-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--gourmet-accent);
+  border-radius: var(--radius-full);
+  transition: width 1s ease-out;
+}
+
+.bar-percent {
+  font-size: 0.875rem;
+  color: var(--gourmet-text-muted);
+  text-align: right;
+}
+
+/* Testimonials Grid */
+.testimonials-grid {
+  display: grid;
+  gap: var(--space-6);
+  margin-bottom: var(--space-12);
+}
+
+@media (min-width: 768px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.testimonial-card {
+  background: var(--gourmet-surface);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.testimonial-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.testimonial-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-4);
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.author-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+
+.author-avatar-placeholder {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gourmet-primary);
+  color: white;
+  font-weight: 600;
+  font-size: 1.25rem;
+  border-radius: var(--radius-full);
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.author-info strong {
+  font-size: 0.9375rem;
+  color: var(--gourmet-text);
+}
+
+.author-info span {
+  font-size: 0.75rem;
+  color: var(--gourmet-text-muted);
+}
+
+.verified-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.75rem;
+  color: var(--gourmet-success);
+  background: rgba(16, 185, 129, 0.1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+}
+
+.testimonial-rating {
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.testimonial-text {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--gourmet-text);
+}
+
+.testimonial-images {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.testimonial-images img {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.testimonial-images img:hover {
+  transform: scale(1.05);
+}
+
+/* CTA */
+.testimonials-cta {
+  text-align: center;
+  padding: var(--space-8);
+  background: var(--gourmet-surface);
+  border-radius: var(--radius-xl);
+}
+
+.testimonials-cta p {
+  font-size: 1.125rem;
+  color: var(--gourmet-text-muted);
+  margin-bottom: var(--space-4);
+}
+
+.testimonials-cta .btn svg {
+  transition: transform var(--transition-fast);
+}
+
+.testimonials-cta .btn:hover svg {
+  transform: translateX(4px);
+}
+</style>

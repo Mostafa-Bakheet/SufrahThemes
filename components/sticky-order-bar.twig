@@ -1,0 +1,88 @@
+{# =============================================
+   GOURMET THEME - STICKY ORDER BAR
+   Mobile bottom bar for quick cart access
+   ============================================= #}
+
+<div class="sticky-order-bar" id="sticky-order-bar">
+  <div class="sticky-order-content">
+    <div class="sticky-order-info">
+      <span class="sticky-order-label">{{ trans('cart.your_order') }}</span>
+      <span class="sticky-order-count">
+        <span id="sticky-cart-count" data-cart-count>0</span> {{ trans('cart.items') }}
+      </span>
+    </div>
+    <button class="btn btn-primary sticky-order-btn" data-open-cart>
+      <span>{{ trans('cart.view') }}</span>
+      <span id="sticky-order-total">{{ 0 | format_price }}</span>
+    </button>
+  </div>
+</div>
+
+<style>
+.sticky-order-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--gourmet-surface);
+  border-top: 1px solid var(--gourmet-border);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1500;
+}
+
+.sticky-order-bar.visible {
+  transform: translateY(0);
+}
+
+@media (min-width: 768px) {
+  .sticky-order-bar {
+    display: none;
+  }
+}
+
+.sticky-order-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4);
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.sticky-order-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.sticky-order-label {
+  font-size: 0.75rem;
+  color: var(--gourmet-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sticky-order-count {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gourmet-text);
+}
+
+.sticky-order-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-6);
+}
+
+.sticky-order-btn span:first-child {
+  font-size: 0.9375rem;
+}
+
+.sticky-order-btn span:last-child {
+  padding-left: var(--space-3);
+  border-left: 1px solid rgba(255,255,255,0.3);
+  font-weight: 600;
+}
+</style>

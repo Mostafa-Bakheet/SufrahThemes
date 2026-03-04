@@ -1,0 +1,438 @@
+{# =============================================
+   GOURMET THEME - COMBO BUILDER COMPONENT
+   Create custom meal combos
+   ============================================= #}
+
+{% import 'components/product-card.twig' as ProductCard %}
+
+<section class="combo-section" id="combos">
+  <div class="container">
+    
+    <div class="section-header reveal">
+      <span class="section-label">{{ trans('combos.label') }}</span>
+      <h2 class="section-title">{{ trans('combos.title') }}</h2>
+      <p class="section-subtitle">{{ trans('combos.subtitle') }}</p>
+    </div>
+    
+    <div class="combo-builder reveal">
+      
+      {# Combo Slots #}
+      <div class="combo-slots">
+        
+        {# Main Dish Slot #}
+        <div class="combo-slot-wrapper">
+          <span class="slot-number">1</span>
+          <div class="combo-slot" data-combo-slot="main">
+            <div class="combo-slot-empty">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2a10 10 0 1010 10H12V2z"/>
+                <path d="M12 2a10 10 0 00-10 10h10V2z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <span>{{ trans('combos.choose_main') }}</span>
+              <small>{{ trans('combos.select_burger_or_main') }}</small>
+            </div>
+          </div>
+        </div>
+        
+        {# Side Slot #}
+        <div class="combo-slot-wrapper">
+          <span class="slot-number">2</span>
+          <div class="combo-slot" data-combo-slot="side">
+            <div class="combo-slot-empty">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 4h16v16H4z"/>
+                <path d="M9 9h6v6H9z"/>
+              </svg>
+              <span>{{ trans('combos.choose_side') }}</span>
+              <small>{{ trans('combos.select_fries_or_salad') }}</small>
+            </div>
+          </div>
+        </div>
+        
+        {# Drink Slot #}
+        <div class="combo-slot-wrapper">
+          <span class="slot-number">3</span>
+          <div class="combo-slot" data-combo-slot="drink">
+            <div class="combo-slot-empty">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M7 3h10l-2 18H9L7 3z"/>
+                <path d="M9 7h8"/>
+              </svg>
+              <span>{{ trans('combos.choose_drink') }}</span>
+              <small>{{ trans('combos.select_beverage') }}</small>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+      
+      {# Progress Bar #}
+      <div class="combo-progress">
+        <div class="progress-bar">
+          <div class="progress-bar-fill" data-combo-progress style="width: 0%"></div>
+        </div>
+        <span class="combo-progress-text">0/3 {{ trans('combos.selected') }}</span>
+      </div>
+      
+      {# Combo Summary #}
+      <div class="combo-summary">
+        <div class="combo-price-wrapper">
+          <span class="combo-original" data-combo-original></span>
+          <span class="combo-total" data-combo-total>{{ 0 | format_price }}</span>
+          <span class="combo-savings" data-combo-savings style="display: none;"></span>
+        </div>
+        <div class="combo-actions">
+          <button class="btn btn-ghost" data-reset-combo>{{ trans('combos.reset') }}</button>
+          <button class="btn btn-primary btn-lg" data-add-combo disabled>
+            {{ trans('combos.add_to_cart') }}
+          </button>
+        </div>
+      </div>
+      
+    </div>
+    
+    {# Available Products for Combo (would be dynamically populated) #}
+    <div class="combo-products reveal">
+      <h3 class="combo-products-title">{{ trans('combos.available_items') }}</h3>
+      
+      {% set combo_items = [
+        { id: 1, name: 'Classic Burger', price: 45, originalPrice: 55, category: 'main', image: '' },
+        { id: 2, name: 'Chicken Sandwich', price: 40, originalPrice: 50, category: 'main', image: '' },
+        { id: 3, name: 'Beef Steak', price: 85, originalPrice: 100, category: 'main', image: '' },
+        { id: 4, name: 'Fries', price: 15, originalPrice: 20, category: 'side', image: '' },
+        { id: 5, name: 'Onion Rings', price: 18, originalPrice: 25, category: 'side', image: '' },
+        { id: 6, name: 'Side Salad', price: 12, originalPrice: 18, category: 'side', image: '' },
+        { id: 7, name: 'Soft Drink', price: 8, originalPrice: 12, category: 'drink', image: '' },
+        { id: 8, name: 'Fresh Juice', price: 15, originalPrice: 22, category: 'drink', image: '' }
+      ] %}
+      
+      <div class="combo-products-grid">
+        {% for item in combo_items %}
+          <button 
+            class="combo-item" 
+            data-combo-item="{{ item.category }}"
+            data-product="{{ item | json_encode | escape('html_attr') }}"
+          >
+            <div class="combo-item-image">
+              {% if item.image %}
+                <img src="{{ item.image }}" alt="{{ item.name }}" loading="lazy">
+              {% else %}
+                <div class="combo-item-placeholder">{{ item.name | first }}</div>
+              {% endif %}
+            </div>
+            <div class="combo-item-info">
+              <span class="combo-item-name">{{ item.name }}</span>
+              <span class="combo-item-price">{{ item.price | format_price }}</span>
+              {% if item.originalPrice > item.price %}
+                <span class="combo-item-original">{{ item.originalPrice | format_price }}</span>
+              {% endif %}
+            </div>
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<style>
+.combo-section {
+  padding: var(--space-20) 0;
+  background: linear-gradient(180deg, var(--gourmet-background) 0%, white 100%);
+}
+
+.combo-builder {
+  background: var(--gourmet-surface);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-lg);
+  margin-bottom: var(--space-12);
+}
+
+.combo-slots {
+  display: grid;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+@media (min-width: 768px) {
+  .combo-slots {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.combo-slot-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.slot-number {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gourmet-primary);
+  color: white;
+  font-weight: 700;
+  font-size: 0.875rem;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.combo-slot {
+  flex: 1;
+  min-height: 120px;
+  border: 2px dashed var(--gourmet-border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-base);
+  overflow: hidden;
+}
+
+.combo-slot:hover {
+  border-color: var(--gourmet-primary);
+  background: rgba(255, 107, 53, 0.02);
+}
+
+.combo-slot.filled {
+  border-style: solid;
+  border-color: var(--gourmet-primary);
+  background: rgba(255, 107, 53, 0.05);
+}
+
+.combo-slot-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  color: var(--gourmet-text-muted);
+  text-align: center;
+}
+
+.combo-slot-empty svg {
+  margin-bottom: var(--space-3);
+  color: var(--gourmet-border);
+}
+
+.combo-slot-empty span {
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+
+.combo-slot-empty small {
+  font-size: 0.75rem;
+  margin-top: var(--space-1);
+}
+
+.combo-slot-filled {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.combo-slot-filled img {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.combo-slot-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.combo-slot-name {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.combo-slot-price {
+  color: var(--gourmet-primary);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.combo-slot-remove {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gourmet-text-muted);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+}
+
+.combo-slot-remove:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--gourmet-error);
+}
+
+/* Progress */
+.combo-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.combo-progress .progress-bar {
+  flex: 1;
+  height: 8px;
+}
+
+.combo-progress-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gourmet-text-muted);
+  white-space: nowrap;
+}
+
+/* Summary */
+.combo-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--gourmet-border);
+}
+
+@media (min-width: 640px) {
+  .combo-summary {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.combo-price-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.combo-original {
+  font-size: 1rem;
+  color: var(--gourmet-text-muted);
+  text-decoration: line-through;
+}
+
+.combo-total {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--gourmet-primary);
+}
+
+.combo-savings {
+  font-size: 0.875rem;
+  color: var(--gourmet-success);
+  font-weight: 600;
+  padding: var(--space-1) var(--space-3);
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: var(--radius-full);
+}
+
+.combo-actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+/* Products Grid */
+.combo-products-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  margin-bottom: var(--space-6);
+}
+
+.combo-products-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 640px) {
+  .combo-products-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.combo-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--gourmet-surface);
+  border: 2px solid var(--gourmet-border);
+  border-radius: var(--radius-lg);
+  text-align: left;
+  transition: all var(--transition-fast);
+}
+
+.combo-item:hover {
+  border-color: var(--gourmet-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.combo-item-image {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.combo-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.combo-item-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gourmet-background);
+  font-weight: 600;
+  color: var(--gourmet-text-muted);
+}
+
+.combo-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.combo-item-name {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: var(--space-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.combo-item-price {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--gourmet-primary);
+}
+
+.combo-item-original {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--gourmet-text-muted);
+  text-decoration: line-through;
+}
+</style>

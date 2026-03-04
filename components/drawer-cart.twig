@@ -1,0 +1,263 @@
+{# =============================================
+   GOURMET THEME - DRAWER CART COMPONENT
+   Slide-in cart panel with live updates
+   ============================================= #}
+
+{# Drawer Overlay #}
+<div id="drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
+
+{# Drawer Cart #}
+<div id="drawer-cart" class="drawer" role="dialog" aria-labelledby="cart-title" aria-hidden="true">
+  
+  {# Drawer Header #}
+  <div class="drawer-header">
+    <h2 id="cart-title" class="drawer-title">{{ trans('cart.title') }}</h2>
+    <button class="drawer-close" data-close-cart aria-label="{{ trans('common.close') }}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 6l12 12M6 18L18 6" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  
+  {# Empty State #}
+  <div id="cart-empty" class="cart-empty">
+    <div class="cart-empty-icon">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M4 4h2l2 10h8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="9" cy="17" r="1.5"/>
+        <circle cx="16" cy="17" r="1.5"/>
+        <path d="M6 4l1.5 10h9" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h3 class="cart-empty-title">{{ trans('cart.empty_title') }}</h3>
+    <p class="cart-empty-text">{{ trans('cart.empty_text') }}</p>
+    <a href="/#menu" class="btn btn-primary" data-close-cart>{{ trans('cart.start_order') }}</a>
+  </div>
+  
+  {# Cart Items List #}
+  <ul id="cart-items" class="cart-items"></ul>
+  
+  {# Drawer Footer #}
+  <div class="drawer-footer">
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span>{{ trans('cart.subtotal') }}</span>
+        <span id="cart-subtotal">{{ 0 | format_price }}</span>
+      </div>
+      <div class="summary-row">
+        <span>{{ trans('cart.delivery') }}</span>
+        <span class="text-success">{{ trans('cart.free') }}</span>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-lg checkout-btn" data-checkout>
+      {{ trans('cart.checkout') }}
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 10h12M12 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button class="btn btn-secondary btn-lg continue-btn" data-close-cart>
+      {{ trans('cart.continue') }}
+    </button>
+  </div>
+  
+</div>
+
+<style>
+/* Drawer Cart Styles */
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-6);
+  border-bottom: 1px solid var(--gourmet-border);
+  flex-shrink: 0;
+}
+
+.drawer-title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+}
+
+.drawer-close {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+}
+
+.drawer-close:hover {
+  background: var(--gourmet-background);
+  transform: rotate(90deg);
+}
+
+.cart-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-12) var(--space-6);
+}
+
+.cart-empty-icon {
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gourmet-background);
+  border-radius: var(--radius-full);
+  color: var(--gourmet-text-muted);
+  margin-bottom: var(--space-6);
+}
+
+.cart-empty-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  margin-bottom: var(--space-2);
+}
+
+.cart-empty-text {
+  color: var(--gourmet-text-muted);
+  margin-bottom: var(--space-6);
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4);
+  list-style: none;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--gourmet-surface);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-3);
+}
+
+.cart-item-image {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.cart-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-item-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cart-item-price {
+  font-size: 0.875rem;
+  color: var(--gourmet-primary);
+  font-weight: 600;
+}
+
+.cart-item-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--gourmet-background);
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.qty-btn:hover {
+  background: var(--gourmet-surface);
+  color: var(--gourmet-primary);
+}
+
+.cart-item-remove {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gourmet-text-muted);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+}
+
+.cart-item-remove:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--gourmet-error);
+}
+
+.drawer-footer {
+  padding: var(--space-6);
+  border-top: 1px solid var(--gourmet-border);
+  background: var(--gourmet-surface);
+  flex-shrink: 0;
+}
+
+.cart-summary {
+  margin-bottom: var(--space-4);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-2) 0;
+  font-size: 0.9375rem;
+}
+
+.summary-row:last-child {
+  font-weight: 600;
+  font-size: 1.125rem;
+  border-top: 1px solid var(--gourmet-border);
+  margin-top: var(--space-2);
+  padding-top: var(--space-3);
+}
+
+.checkout-btn {
+  width: 100%;
+  margin-bottom: var(--space-3);
+}
+
+.checkout-btn svg {
+  transition: transform var(--transition-fast);
+}
+
+.checkout-btn:hover svg {
+  transform: translateX(4px);
+}
+
+.continue-btn {
+  width: 100%;
+}
+</style>

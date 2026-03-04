@@ -1,0 +1,81 @@
+{# =============================================
+   GOURMET THEME - BASE LAYOUT
+   Main layout template for Salla Twilight Engine
+   ============================================= #}
+
+<!DOCTYPE html>
+<html lang="{{ app.locale }}" dir="{{ app.locale == 'ar' ? 'rtl' : 'ltr' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FF6B35">
+  
+  {# SEO Meta Tags #}
+  <title>{{ page.title ? page.title ~ ' | ' ~ store.name : store.name }}</title>
+  <meta name="description" content="{{ page.description | default(store.description) }}">
+  
+  {# Preconnect to external domains #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  {# Google Fonts #}
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  {# Theme Styles #}
+  <link rel="stylesheet" href="{{ asset('css/main.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/animations.css') }}">
+  
+  {# Salla Head Hook #}
+  {{ salla.head() }}
+  
+  {# RTL Support #}
+  {% if app.locale == 'ar' %}
+  <style>
+    /* RTL specific adjustments */
+    .drawer { right: auto; left: 0; transform: translateX(-100%); }
+    .drawer.active { transform: translateX(0); }
+    .category-slider::after { right: auto; left: 0; background: linear-gradient(to right, var(--gourmet-background), transparent); }
+  </style>
+  {% endif %}
+</head>
+<body class="gourmet-theme {% if app.locale == 'ar' %}rtl{% endif %}">
+  
+  {# Skip to main content for accessibility #}
+  <a href="#main-content" class="sr-only">Skip to main content</a>
+  
+  {# Header #}
+  {% include 'components/header.twig' %}
+  
+  {# Main Content #}
+  <main id="main-content" class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+  
+  {# Footer #}
+  {% include 'components/footer.twig' %}
+  
+  {# Drawer Cart #}
+  {% include 'components/drawer-cart.twig' %}
+  
+  {# Product Modal (will be dynamically populated) #}
+  <div id="modal-container"></div>
+  
+  {# Sticky Mobile Order Bar #}
+  {% include 'components/sticky-order-bar.twig' %}
+  
+  {# Toast Container #}
+  <div id="toast-container"></div>
+  
+  {# Salla Footer Hook #}
+  {{ salla.footer() }}
+  
+  {# Theme Scripts - Load in order #}
+  <script src="{{ asset('js/utils.js') }}" defer></script>
+  <script src="{{ asset('js/drawer-cart.js') }}" defer></script>
+  <script src="{{ asset('js/product-modal.js') }}" defer></script>
+  <script src="{{ asset('js/combo-builder.js') }}" defer></script>
+  <script src="{{ asset('js/behavior-triggers.js') }}" defer></script>
+  <script src="{{ asset('js/app.js') }}" defer></script>
+  
+</body>
+</html>

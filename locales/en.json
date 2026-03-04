@@ -1,0 +1,154 @@
+{
+  "nav": {
+    "home": "Home",
+    "menu": "Menu",
+    "offers": "Offers",
+    "story": "Our Story",
+    "reviews": "Reviews",
+    "contact": "Contact",
+    "about": "About",
+    "toggle_menu": "Toggle menu"
+  },
+  "hero": {
+    "badge": "Premium Quality",
+    "title": "Crafted with Passion Served with Love",
+    "subtitle": "Experience the finest flavors prepared by expert chefs. Fresh ingredients, authentic recipes, and a memorable dining experience delivered to your door.",
+    "cta_primary": "View Menu",
+    "cta_secondary": "Our Story",
+    "scroll": "Scroll",
+    "trust_1": "Fast Delivery",
+    "trust_2": "Fresh Ingredients",
+    "trust_3": "24/7 Support"
+  },
+  "categories": {
+    "title": "Categories",
+    "starters": "Starters",
+    "mains": "Main Course",
+    "pizza": "Pizza",
+    "pasta": "Pasta",
+    "desserts": "Desserts",
+    "drinks": "Drinks"
+  },
+  "menu": {
+    "label": "Our Menu",
+    "title": "Delicious Dishes",
+    "subtitle": "Explore our carefully curated menu featuring signature dishes and customer favorites",
+    "view_all": "View All"
+  },
+  "products": {
+    "add": "Add",
+    "add_to_cart": "Add to Cart",
+    "view_details": "View Details",
+    "add_to_favorites": "Add to favorites",
+    "new": "New",
+    "cal": "cal",
+    "min": "min"
+  },
+  "combos": {
+    "label": "Build Your Own",
+    "title": "Create Your Perfect Combo",
+    "subtitle": "Mix and match your favorites and save more",
+    "choose_main": "Choose Main",
+    "select_burger_or_main": "Burger, Sandwich, or Main",
+    "choose_side": "Choose Side",
+    "select_fries_or_salad": "Fries, Salad, or Rings",
+    "choose_drink": "Choose Drink",
+    "select_beverage": "Soft Drink or Juice",
+    "selected": "Selected",
+    "reset": "Reset",
+    "add_to_cart": "Add Combo to Cart",
+    "available_items": "Available Items",
+    "savings": "You Save"
+  },
+  "offers": {
+    "limited": "Limited Time",
+    "deal": "Best Deal",
+    "free_delivery": "Free Delivery",
+    "ramadan_title": "Ramadan Special Feast",
+    "ramadan_desc": "Iftar bundles starting from SAR 99. Family portions with traditional flavors.",
+    "family_title": "Family Meal Deal",
+    "family_desc": "Feed 4 people for only SAR 149. Includes 2 mains, 2 sides & 4 drinks.",
+    "delivery_title": "Free Delivery",
+    "delivery_desc": "On all orders above SAR 50. Quick & contactless delivery.",
+    "claim_now": "Claim Offer",
+    "view_deal": "View Deal",
+    "order_now": "Order Now"
+  },
+  "story": {
+    "label": "Our Story",
+    "title": "A Legacy of Flavor Since 2015",
+    "default_text": "What started as a small family kitchen has grown into a beloved dining destination. Our founder's passion for authentic flavors and commitment to quality has been the driving force behind every dish we serve. We believe that great food brings people together, and we are honored to be part of your special moments.",
+    "years_exp": "Years Experience",
+    "recipes": "Unique Recipes",
+    "happy_customers": "Happy Customers",
+    "default_quote": "Cooking is an art, but serving great food is our passion. Every dish tells a story of tradition, quality, and love.",
+    "chef_name": "Chef Ahmed",
+    "chef_title": "Head Chef & Founder",
+    "fresh_ingredients": "Fresh Ingredients",
+    "halal_certified": "Halal Certified",
+    "quick_delivery": "Quick Delivery"
+  },
+  "testimonials": {
+    "label": "Testimonials",
+    "title": "What Our Customers Say",
+    "subtitle": "Real reviews from real food lovers",
+    "reviews": "reviews",
+    "star": "star",
+    "verified": "Verified Purchase",
+    "review_1": "Absolutely amazing food! The flavors were authentic and the delivery was super fast. This is now my go-to restaurant for family dinners.",
+    "review_2": "Best burger I've had in years! The quality is consistent every single time. Highly recommend their combo meals - great value for money.",
+    "review_3": "Great variety on the menu. Love how easy the ordering process is. The app notifications keep me updated on my order status.",
+    "cta_text": "Join thousands of happy customers",
+    "cta_button": "Read All Reviews"
+  },
+  "upsell": {
+    "complete_your_meal": "Complete Your Meal",
+    "recommended": "Customers also enjoyed these",
+    "no_thanks": "No Thanks",
+    "view_cart": "View Cart"
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty_title": "Your cart is empty",
+    "empty_text": "Looks like you haven't added anything yet. Explore our menu and find something delicious!",
+    "start_order": "Start Ordering",
+    "subtotal": "Subtotal",
+    "delivery": "Delivery",
+    "free": "Free",
+    "checkout": "Checkout",
+    "continue": "Continue Shopping",
+    "your_order": "Your Order",
+    "items": "items",
+    "view": "View Cart"
+  },
+  "cta": {
+    "title": "Ready to Order?",
+    "subtitle": "Delicious food is just a few taps away. Order now and enjoy our special offers!",
+    "button": "Order Now",
+    "download_app": "Get the app for exclusive deals"
+  },
+  "footer": {
+    "tagline": "Crafting delicious moments since 2015",
+    "quick_links": "Quick Links",
+    "support": "Support",
+    "contact": "Contact Us",
+    "faq": "FAQ",
+    "shipping": "Shipping Info",
+    "returns": "Returns Policy",
+    "rights": "All rights reserved",
+    "payments_accepted": "We accept"
+  },
+  "common": {
+    "close": "Close",
+    "loading": "Loading...",
+    "view_all": "View All",
+    "show_more": "Show More",
+    "show_less": "Show Less"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search for dishes...",
+    "no_results": "No results found",
+    "popular": "Popular Searches"
+  }
+}

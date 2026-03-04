@@ -1,0 +1,265 @@
+{# =============================================
+   GOURMET THEME - CHEF STORY COMPONENT
+   Restaurant story and chef introduction
+   ============================================= #}
+
+<section class="story-section" id="story">
+  <div class="container">
+    
+    <div class="story-grid">
+      
+      {# Story Image #}
+      <div class="story-image-wrapper reveal-left">
+        <div class="story-image">
+          {% if store.story_image %}
+            <img src="{{ store.story_image }}" alt="{{ store.name }}" class="lazy-image" data-src="{{ store.story_image }}">
+          {% else %}
+            <div class="story-image-placeholder">
+              <span>👨‍🍳</span>
+            </div>
+          {% endif %}
+          <div class="story-badge">
+            <span class="badge badge-accent">Since {{ store.founded_year | default('2015') }}</span>
+          </div>
+        </div>
+      </div>
+      
+      {# Story Content #}
+      <div class="story-content reveal-right">
+        <span class="section-label">{{ trans('story.label') }}</span>
+        <h2 class="section-title text-left">{{ trans('story.title') }}</h2>
+        
+        <div class="story-text">
+          <p>{{ store.story | default(trans('story.default_text')) }}</p>
+        </div>
+        
+        {# Stats #}
+        <div class="story-stats">
+          <div class="stat-item">
+            <span class="stat-number">{{ store.years_experience | default('10') }}+</span>
+            <span class="stat-label">{{ trans('story.years_exp') }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">{{ store.recipes_count | default('50') }}+</span>
+            <span class="stat-label">{{ trans('story.recipes') }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">{{ store.happy_customers | default('10K') }}+</span>
+            <span class="stat-label">{{ trans('story.happy_customers') }}</span>
+          </div>
+        </div>
+        
+        {# Chef Quote #}
+        <blockquote class="chef-quote">
+          <svg class="quote-icon" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+          </svg>
+          <p>{{ store.chef_quote | default(trans('story.default_quote')) }}</p>
+          <footer>
+            <strong>{{ store.chef_name | default(trans('story.chef_name')) }}</strong>
+            <span>{{ store.chef_title | default(trans('story.chef_title')) }}</span>
+          </footer>
+        </blockquote>
+        
+        {# Features #}
+        <div class="story-features">
+          <div class="feature-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>{{ trans('story.fresh_ingredients') }}</span>
+          </div>
+          <div class="feature-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <span>{{ trans('story.halal_certified') }}</span>
+          </div>
+          <div class="feature-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2" stroke-linecap="round"/>
+            </svg>
+            <span>{{ trans('story.quick_delivery') }}</span>
+          </div>
+        </div>
+        
+      </div>
+      
+    </div>
+    
+  </div>
+</section>
+
+<style>
+.story-section {
+  padding: var(--space-20) 0;
+  background: var(--gourmet-surface);
+}
+
+.story-grid {
+  display: grid;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .story-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+  }
+}
+
+/* Story Image */
+.story-image-wrapper {
+  position: relative;
+}
+
+.story-image {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  aspect-ratio: 4/5;
+}
+
+.story-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--gourmet-primary) 0%, var(--gourmet-accent) 100%);
+  font-size: 8rem;
+}
+
+.story-badge {
+  position: absolute;
+  bottom: var(--space-6);
+  left: var(--space-6);
+}
+
+.story-badge .badge {
+  background: white;
+  box-shadow: var(--shadow-lg);
+  font-size: 0.9375rem;
+  padding: var(--space-2) var(--space-4);
+}
+
+/* Story Content */
+.story-content .section-title {
+  text-align: left;
+  margin-bottom: var(--space-6);
+}
+
+.story-text {
+  color: var(--gourmet-text-muted);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  margin-bottom: var(--space-8);
+}
+
+.story-text p {
+  margin-bottom: var(--space-4);
+}
+
+/* Stats */
+.story-stats {
+  display: flex;
+  gap: var(--space-8);
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--gourmet-border);
+  border-bottom: 1px solid var(--gourmet-border);
+  margin-bottom: var(--space-8);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gourmet-primary);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--gourmet-text-muted);
+  margin-top: var(--space-2);
+}
+
+/* Chef Quote */
+.chef-quote {
+  position: relative;
+  padding: var(--space-6);
+  background: var(--gourmet-background);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-8);
+  border-left: 4px solid var(--gourmet-primary);
+}
+
+.quote-icon {
+  color: var(--gourmet-primary);
+  opacity: 0.3;
+  margin-bottom: var(--space-4);
+}
+
+.chef-quote p {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-style: italic;
+  color: var(--gourmet-secondary);
+  margin-bottom: var(--space-4);
+  line-height: 1.6;
+}
+
+.chef-quote footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.chef-quote strong {
+  color: var(--gourmet-text);
+  font-size: 1rem;
+}
+
+.chef-quote footer span {
+  font-size: 0.875rem;
+  color: var(--gourmet-text-muted);
+}
+
+/* Features */
+.story-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--gourmet-background);
+  border-radius: var(--radius-full);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.feature-item svg {
+  width: 18px;
+  height: 18px;
+  color: var(--gourmet-primary);
+}
+</style>

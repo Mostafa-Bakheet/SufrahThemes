@@ -1,0 +1,149 @@
+{# =============================================
+   GOURMET THEME - CATEGORY SLIDER COMPONENT
+   Sticky horizontal category navigation
+   ============================================= #}
+
+<div class="category-slider-wrapper reveal" id="menu-nav">
+  <div class="container">
+    <div class="category-slider">
+      <div class="category-track" role="tablist" aria-label="{{ trans('categories.title') }}">
+        {% for category in categories %}
+          <button 
+            class="category-btn {% if loop.first %}active{% endif %}" 
+            data-target="category-{{ category.id }}"
+            data-category="{{ category.id }}"
+            role="tab"
+            aria-selected="{% if loop.first %}true{% else %}false{% endif %}"
+          >
+            {% if category.image %}
+              <img src="{{ category.image }}" alt="" loading="lazy">
+            {% endif %}
+            <span>{{ category.name }}</span>
+          </button>
+        {% else %}
+          {# Demo categories for development #}
+          {% set demo_categories = [
+            { id: 'starters', name: trans('categories.starters'), icon: '🥗' },
+            { id: 'mains', name: trans('categories.mains'), icon: '🍔' },
+            { id: 'pizza', name: trans('categories.pizza'), icon: '🍕' },
+            { id: 'pasta', name: trans('categories.pasta'), icon: '🍝' },
+            { id: 'desserts', name: trans('categories.desserts'), icon: '🍰' },
+            { id: 'drinks', name: trans('categories.drinks'), icon: '🥤' }
+          ] %}
+          {% for category in demo_categories %}
+            <button 
+              class="category-btn {% if loop.first %}active{% endif %}" 
+              data-target="category-{{ category.id }}"
+              data-category="{{ category.id }}"
+              role="tab"
+              aria-selected="{% if loop.first %}true{% else %}false{% endif %}"
+            >
+              <span>{{ category.icon }}</span>
+              <span>{{ category.name }}</span>
+            </button>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.category-slider-wrapper {
+  position: sticky;
+  top: 72px;
+  z-index: 100;
+  background: var(--gourmet-background);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--gourmet-border);
+}
+
+.category-slider {
+  position: relative;
+}
+
+.category-slider::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 80px;
+  background: linear-gradient(to left, var(--gourmet-background), transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.category-slider.has-overflow::after {
+  opacity: 1;
+}
+
+.category-track {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: var(--space-2) 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.category-track::-webkit-scrollbar {
+  display: none;
+}
+
+.category-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  background: var(--gourmet-surface);
+  border: 2px solid var(--gourmet-border);
+  border-radius: var(--radius-full);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.category-btn:hover {
+  border-color: var(--gourmet-primary);
+  color: var(--gourmet-primary);
+  transform: translateY(-1px);
+}
+
+.category-btn.active {
+  background: var(--gourmet-primary);
+  border-color: var(--gourmet-primary);
+  color: white;
+  box-shadow: 0 4px 14px rgba(255, 107, 53, 0.4);
+}
+
+.category-btn img {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+
+.category-btn span:first-child:not(:last-child) {
+  font-size: 1.25rem;
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+  .category-slider-wrapper {
+    top: 64px;
+    padding: var(--space-3) 0;
+  }
+  
+  .category-btn {
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.875rem;
+  }
+}
+</style>
