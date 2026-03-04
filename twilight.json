@@ -1,0 +1,40 @@
+{
+  "name": "gourmet",
+  "description": "A cinematic, conversion-focused restaurant ordering experience for Salla",
+  "version": "1.0.0",
+  "author": "Mostafa Bakheet",
+  "type": "theme",
+  "engines": {
+    "twilight": ">=2.0.0"
+  },
+  "settings": {
+    "colors": {
+      "primary": "#FF6B35",
+      "secondary": "#2C3E50",
+      "accent": "#F7C948",
+      "background": "#FAFAFA",
+      "surface": "#FFFFFF",
+      "text": "#1A1A1A",
+      "textMuted": "#6B7280",
+      "success": "#10B981",
+      "error": "#EF4444"
+    },
+    "typography": {
+      "headingFont": "Playfair Display",
+      "bodyFont": "Inter"
+    },
+    "layout": {
+      "maxWidth": "1440px",
+      "cardRadius": "16px",
+      "buttonRadius": "12px"
+    },
+    "features": {
+      "enableQuickAdd": true,
+      "enableDrawerCart": true,
+      "enableComboBuilder": true,
+      "enableStickyOrderBar": true,
+      "enableAnimations": true,
+      "enableLazyLoad": true
+    }
+  }
+}
